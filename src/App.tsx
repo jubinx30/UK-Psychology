@@ -187,6 +187,7 @@ function Reveal({
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeNav, setActiveNav] = useState(navigation[0][0])
   const [activeFilter, setActiveFilter] = useState('ALL')
   const [bookingSubmitted, setBookingSubmitted] = useState(false)
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false)
@@ -211,28 +212,6 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <div className="utility-bar">
-          <div className="utility-inner">
-            <div className="utility-contact">
-              <a href="tel:07796530406">
-                <Phone size={13} aria-hidden="true" />
-                07796 530406
-              </a>
-              <a href="mailto:enquiries@ukpsychologists.uk">
-                <Mail size={13} aria-hidden="true" />
-                enquiries@ukpsychologists.uk
-              </a>
-              <span className="utility-location">
-                <MapPin size={13} aria-hidden="true" />
-                Dulwich Village, London SE21
-              </span>
-            </div>
-            <div className="utility-trust">
-              <span>HCPC registered</span>
-              <span>BPS chartered</span>
-            </div>
-          </div>
-        </div>
         <div className="nav-shell">
           <div className="nav-inner">
             <a className="brand" href="#top" aria-label="UK Psychologists home">
@@ -246,7 +225,12 @@ function App() {
             </a>
             <nav className="desktop-nav" aria-label="Main navigation">
               {navigation.map(([label, href]) => (
-                <a key={label} href={href}>
+                <a
+                  key={label}
+                  href={href}
+                  className={activeNav === label ? 'is-active' : undefined}
+                  onClick={() => setActiveNav(label)}
+                >
                   {label}
                 </a>
               ))}
