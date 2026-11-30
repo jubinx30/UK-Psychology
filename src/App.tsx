@@ -1,33 +1,37 @@
 import { lazy, Suspense, useState, type FormEvent } from 'react'
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  Award,
   BadgeCheck,
   Baby,
   Brain,
+  Calendar,
   Check,
+  CheckCircle2,
   ChevronDown,
   Clock3,
   Earth,
   Heart,
   HeartHandshake,
   Leaf,
+  Lock,
   LockKeyhole,
   Mail,
   MapPin,
   Menu,
   Phone,
+  Shield,
   ShieldCheck,
   Sparkles,
   UsersRound,
+  Video,
   X,
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
+import doctorPortrait from './assets/siobhan-mccarthy.jpg'
 import './App.css'
 
-const doctorPortrait =
-  'https://ukpsychologists.uk/wp-content/uploads/2021/02/siobhan-mc-carthy.png'
 const PracticeMap = lazy(() => import('./PracticeMap'))
 
 const navigation = [
@@ -295,121 +299,131 @@ function App() {
                 className="hero-kicker"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.55 }}
               >
                 <span className="status-dot" />
-                Dulwich consulting suite · Online UK-wide
+                Top Rated London Psychological Practice • Dulwich Village &amp; Online
               </motion.div>
               <motion.h1
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.08 }}
-              >
-                Your health in
-                <br />
-                <em>great hands.</em>
-              </motion.h1>
-              <motion.div
-                className="hero-rating"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.22 }}
-              >
-                <span className="stars" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </span>
-                <span>
-                  <strong>4.9 / 5.0</strong>
-                  <span className="rating-divider">·</span>
-                  82+ verified Google reviews
-                </span>
-              </motion.div>
-              <motion.p
-                className="hero-intro"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.26 }}
+                transition={{ duration: 0.65, delay: 0.08 }}
               >
-                Distinguished clinical psychology, grounded in over 25 years of
-                NHS and private practice. Thoughtful, evidence-based support
-                for adults, couples, children and families.
-              </motion.p>
-              <motion.blockquote
-                className="hero-quote"
+                Your mental health
+                <br />
+                in experienced,
+                <br />
+                reassuring hands.
+              </motion.h1>
+              <motion.p
+                className="hero-intro"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.34 }}
+                transition={{ duration: 0.6, delay: 0.16 }}
               >
-                <span aria-hidden="true">“</span>
-                <div>
-                  <p>Out of your vulnerabilities will come your strength.</p>
-                  <cite>— Sigmund Freud</cite>
-                </div>
-              </motion.blockquote>
+                Evidence-based psychological care, psychotherapy and assessment
+                grounded in 25+ years of senior NHS and private clinical
+                practice. Led by Consultant Clinical Psychologist Dr Siobhan
+                McCarthy.
+              </motion.p>
               <motion.div
                 className="hero-actions"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.4 }}
+                transition={{ duration: 0.6, delay: 0.24 }}
               >
-                <a className="button" href="#consultation">
-                  Arrange a consultation <ArrowRight size={17} />
+                <a className="hero-btn-primary" href="#consultation">
+                  Book Initial Consultation
+                  <Calendar size={16} aria-hidden="true" />
                 </a>
-                <a className="text-link" href="#therapies">
-                  Explore therapies <ArrowDownRight size={16} />
+                <a className="hero-btn-secondary" href="#director">
+                  Meet Dr McCarthy &amp; Clinical Team
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </motion.div>
-              <div className="hero-stats">
-                {[
-                  ['25+', 'years of experience'],
-                  ['Top 3', 'UK rated practice'],
-                  ['HCPC', 'registered · PYL18777'],
-                  ['82+', 'Google reviews'],
-                ].map(([value, label]) => (
-                  <div className="stat" key={label}>
-                    <strong>{value}</strong>
-                    <span>{label}</span>
+              <motion.div
+                className="hero-trust"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.32 }}
+              >
+                <div className="hero-rating">
+                  <span className="stars" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </span>
+                  <div className="hero-rating-copy">
+                    <strong>4.9 / 5.0</strong>
+                    <span>120+ verified patient reviews</span>
                   </div>
-                ))}
-              </div>
+                </div>
+                <div className="hero-credential-pills">
+                  <span className="credential-pill">
+                    <Award size={14} aria-hidden="true" />
+                    BPS Chartered
+                  </span>
+                  <span className="credential-pill">
+                    <CheckCircle2 size={14} aria-hidden="true" />
+                    HCPC: PY118777
+                  </span>
+                  <span className="credential-pill">
+                    <Shield size={14} aria-hidden="true" />
+                    Bupa • AXA • Aviva • WPA
+                  </span>
+                </div>
+              </motion.div>
             </div>
 
             <motion.div
-              className="portrait-stage"
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              className="hero-visual"
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.12, ease: 'easeOut' }}
+              transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
             >
-              <div className="portrait-halo" />
-              <div className="director-image">
-                <img
-                  src={doctorPortrait}
-                  alt="Dr Siobhan McCarthy, clinical director"
-                  fetchPriority="high"
-                />
-              </div>
-              <div className="portrait-note">
-                <span className="portrait-role">Clinical director</span>
-                <strong>Dr Siobhan McCarthy</strong>
-                <span className="portrait-qualification">
-                  Doctor of Clinical Psychology
-                </span>
-                <div className="portrait-tags">
-                  <span>AFBPsS</span>
-                  <span>MBACP</span>
-                  <span>HCPC</span>
+              <div className="hero-portrait-wrap">
+                <div className="hero-circle-frame">
+                  <img
+                    src={doctorPortrait}
+                    alt="Dr Siobhan McCarthy, Consultant Clinical Psychologist"
+                    fetchPriority="high"
+                  />
                 </div>
-                <span className="portrait-specialties">
-                  CBT · EMDR · DBT · Systemic
-                </span>
+                <div className="hero-portrait-caption">
+                  <strong>Dr Siobhan McCarthy</strong>
+                  <span>
+                    Consultant Clinical Psychologist • Founder &amp; Clinical Lead
+                  </span>
+                </div>
+              </div>
+              <div className="hero-feature-grid">
+                <div className="hero-feature-card">
+                  <div className="hero-feature-head">
+                    <span className="hero-feature-icon">
+                      <Award size={15} aria-hidden="true" />
+                    </span>
+                    <strong>25+ Yrs</strong>
+                  </div>
+                  <p>Senior NHS &amp; Private Clinical Expertise</p>
+                </div>
+                <div className="hero-feature-card">
+                  <div className="hero-feature-head">
+                    <span className="hero-feature-icon">
+                      <Video size={15} aria-hidden="true" />
+                    </span>
+                    <strong>In-Person &amp; Video</strong>
+                  </div>
+                  <p>Dulwich Village or encrypted telehealth</p>
+                </div>
+                <div className="hero-feature-card">
+                  <div className="hero-feature-head">
+                    <span className="hero-feature-icon">
+                      <Lock size={15} aria-hidden="true" />
+                    </span>
+                    <strong>Absolute Discretion</strong>
+                  </div>
+                  <p>BPS &amp; Medical GDPR compliant care</p>
+                </div>
               </div>
             </motion.div>
-          </div>
-          <div className="hero-bottom-line">
-            <span>Independent · Experienced · Here for you</span>
-            <a href="#director" aria-label="Meet your clinical director">
-              <ArrowDownRight size={19} />
-            </a>
           </div>
         </section>
 
